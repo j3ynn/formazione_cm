@@ -1,0 +1,16 @@
+---
+
+- name: configuration docker registry
+  hosts: localhost
+  connection: local 
+
+  tasks:
+
+    - name: pull and run container registry
+      community.docker.docker_container:
+        name: DockRegistry
+        image: registry
+        state: started
+        ports: 5000:5000
+        docker_host: "unix://{{ ansible_env.HOME }}/.docker/run/docker.sock"
+
