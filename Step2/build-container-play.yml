@@ -1,0 +1,38 @@
+---
+
+- name: build container
+  hosts: localhost
+  connection: local
+  #become: true
+
+  tasks:
+
+    - name: build image ubuntu
+      community.docker.docker_image:
+        name: umberto
+        source: build #utilizza il dockerfile per costruire un immagine 
+        build:
+          path: ./ubuntu
+        docker_host: "unix://{{ ansible_env.HOME }}/.docker/run/docker.sock"
+
+    - name: build image rocky 
+      community.docker.docker_image:
+        name: rocco
+        source: build
+        build:
+          path: ./rocky
+        docker_host: "unix://{{ ansible_env.HOME }}/.docker/run/docker.sock"
+
+    - name: run container ubuntu
+      community.docker.docker_container:
+        name: VMumberto
+        image: umberto
+        state: started
+        docker_host: "unix://{{ ansible_env.HOME }}/.docker/run/docker.sock"
+
+    - name: run container rocky
+      community.docker.docker_container:
+        name: VMrocco
+        image: rocco
+        state: started
+        docker_host: "unix://{{ ansible_env.HOME }}/.docker/run/docker.sock"   
