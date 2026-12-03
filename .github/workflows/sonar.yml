@@ -1,0 +1,26 @@
+name: SonarQube
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sonar:
+    runs-on: self-hosted
+    steps:
+
+      - name: checkout codice
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: analisi SonarQube
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONARQUBE_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONARQUBE_HOST }}
+        with:
+          args: >
+            -Dsonar.projectKey=formazione_cm
+          # path del progetto su sonarqube
